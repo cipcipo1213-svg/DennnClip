@@ -149,7 +149,7 @@ $("biz").elements.pesan.oninput=e=>{const w=e.target.value.match(/\S+/g)||[];if(
 $("biz").onreset=()=>$("kata").textContent="0/150 kata";
 $("req").onsubmit=$("join").onsubmit=$("biz").onsubmit=async e=>{
  e.preventDefault();const f=e.target,h=f.querySelector("[role=status]");h.textContent="Mengirim…";
- try{const r=await fetch("/kirim",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()});
+ try{const r=await fetch("https://delicate-dream-4d44.dennnclip.workers.dev/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()});
   if(!r.ok)throw 0;f.reset();h.textContent="Terkirim. Makasih!";receive();
  }catch(x){h.textContent="Belum terkirim. Coba lagi sebentar, ya."}
 };
